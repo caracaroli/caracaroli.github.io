@@ -321,6 +321,7 @@
             }
             .painwave figcaption {
                 margin-top: 0.8rem;
+                padding: 0 24px;
                 font-size: 0.78rem;
                 letter-spacing: 0.16em;
                 text-transform: uppercase;
@@ -726,7 +727,7 @@
                 </div>
 
                 <!-- assinatura da página: a onda da dor se acalmando -->
-                <figure class="painwave wrap" aria-hidden="true">
+                <figure class="painwave" aria-hidden="true">
                     <svg viewBox="0 0 1000 90" preserveAspectRatio="none">
                         <path
                             class="wave-path"
@@ -1162,11 +1163,21 @@
         <script>
             document.documentElement.classList.add("js");
 
+            /* com non-scaling-stroke o traço é medido em pixels de tela,
+               então o comprimento do viewBox precisa ser escalado */
             const wave = document.querySelector(".wave-path");
-            wave.style.setProperty(
-                "--len",
-                Math.ceil(wave.getTotalLength()) + 1,
-            );
+            function setWaveLen() {
+                const scale = Math.max(
+                    wave.ownerSVGElement.getBoundingClientRect().width / 1000,
+                    1,
+                );
+                wave.style.setProperty(
+                    "--len",
+                    Math.ceil(wave.getTotalLength() * scale) + 1,
+                );
+            }
+            setWaveLen();
+            addEventListener("resize", setWaveLen);
 
             document.getElementById("ano").textContent =
                 new Date().getFullYear();
