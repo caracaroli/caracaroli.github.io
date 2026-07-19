@@ -7,8 +7,7 @@ Página estática única (`index.html`), hospedada no GitHub Pages e apontada pa
 ## Antes de publicar (obrigatório)
 
 1. **CRM** — o CFM exige CRM com UF na publicidade médica (ex.: `CRM-PE 39.634`). Confirme a UF e, se houver, adicione o RQE da especialidade. Aparece no header, na seção "Sobre" e no rodapé.
-2. **Foto** — na seção "Sobre" há um comentário `<!-- FOTO: ... -->` indicando onde trocar o monograma por um retrato (`foto-dra-caroline.jpg`). Foto profissional aumenta muito a conversão.
-3. **Textos médicos** — os tratamentos, condições e respostas do FAQ são um ponto de partida e devem ser validados pela médica.
+2. **Textos médicos** — os tratamentos, condições e respostas do FAQ são um ponto de partida e devem ser validados pela médica.
 
 ## Publicar no GitHub Pages
 
