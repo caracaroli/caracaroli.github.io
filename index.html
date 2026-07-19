@@ -218,7 +218,7 @@
                 display: flex;
                 align-items: center;
                 justify-content: space-between;
-                padding: 0.8rem 0;
+                padding-block: 0.8rem;
                 gap: 1rem;
             }
             .brand {
@@ -240,6 +240,11 @@
             .nav .btn {
                 padding: 0.6em 1.25em;
                 font-size: 0.92rem;
+            }
+            @media (max-width: 480px) {
+                .brand-extra {
+                    display: none;
+                }
             }
 
             /* ---------- hero ---------- */
@@ -643,7 +648,7 @@
             <div class="wrap nav">
                 <a class="brand" href="#topo">
                     <strong>Dra. Caroline Silva</strong>
-                    <span>CRM 39.634 · Medicina da dor</span>
+                    <span>CRM 39.634<span class="brand-extra"> · Medicina da dor</span></span>
                 </a>
                 <a
                     class="btn btn-primary"
