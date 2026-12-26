@@ -5,10 +5,10 @@
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Dra. Caroline Silva — Médica · CRM-BA 39.634 | Consultas e Ultrassom em Feira de Santana</title>
+    <title>Dra. Caroline Silva · Consulta e ultrassom em Feira de Santana</title>
     <meta
       name="description"
-      content="O primeiro passo é contar a sua história. Consultas médicas e exames de ultrassom sem pressa, com explicação clara e atendimento presencial em Feira de Santana (BA) e online. Dra. Caroline Silva, CRM-BA 39.634."
+      content="Consulta médica e ultrassom com calma e explicação em português claro. Presencial em Feira de Santana (BA) e online. Dra. Caroline Silva, médica, CRM-BA 39.634."
     />
     <meta name="robots" content="noindex, nofollow" />
 
@@ -17,7 +17,7 @@
     <meta property="og:title" content="Dra. Caroline Silva — Médica · CRM-BA 39.634" />
     <meta
       property="og:description"
-      content="O primeiro passo é contar a sua história. Consultas médicas e exames de ultrassom feitos sem correria, em Feira de Santana (BA) e online."
+      content="O primeiro passo é contar a sua história. Consulta médica e ultrassom com calma, em Feira de Santana (BA) e online."
     />
     <meta property="og:url" content="https://caroline.med.br/v2/" />
     <meta property="og:locale" content="pt_BR" />
@@ -73,7 +73,7 @@
           "addressRegion": "BA",
           "addressCountry": "BR"
         },
-        "description": "Médica (CRM-BA 39.634). Atendimento médico com escuta atenta, ultrassonografia e acompanhamento próximo, presencial e por telemedicina."
+        "description": "Médica (CRM-BA 39.634). Consulta médica e ultrassom com escuta atenta e explicação clara, presencial em Feira de Santana (BA) e online."
       }
     </script>
 
@@ -656,125 +656,252 @@
         flex: none;
         display: grid;
         place-items: center;
-        cursor: pointer;
         user-select: none;
       }
+      .hero-vivo {
+        position: relative;
+        width: 100%;
+        height: 100%;
+      }
       .hero-stage-svg {
+        position: absolute;
+        top: 0;
+        left: 0;
         width: 100%;
         height: 100%;
         overflow: visible;
-        transition: transform 0.55s var(--ease);
-      }
-      .hero-stage:hover .hero-stage-svg {
-        transform: scale(1.015);
       }
 
-      /* Exact concentric echo wave radiating from O Ramo's true center (0, 0) */
-      .echo-wave {
-        transform-origin: 0px 0px;
+      /* Eco: onda que sai do arco de fora. Cada uma é uma camada própria e só muda transform e opacity,
+         então o navegador anima sem redesenhar o símbolo. A primeira sai quando o ramo termina de nascer. */
+      .hero-eco {
+        position: absolute;
+        left: 20.098%;
+        top: 24.057%;
+        width: 59.804%;
+        height: 57.547%;
         opacity: 0;
-        animation: ultrasoundEcho 5.6s var(--ease) infinite;
-        animation-play-state: paused;
       }
-      .echo-wave-2 {
-        animation-delay: 2.8s;
+      .hero-eco path {
+        fill: none;
+        stroke: #b5694b;
+        stroke-width: 0.36px;
+        stroke-linecap: round;
       }
-      .hero-stage.in-view .echo-wave {
-        animation-play-state: running;
+      .js .hero-stage.bloomed .hero-eco {
+        animation: ultrasoundEcho 6.4s var(--ease) 1.7s infinite;
+      }
+      .js .hero-stage.bloomed .hero-eco-2 {
+        animation-delay: 4.9s;
       }
       @keyframes ultrasoundEcho {
         0% {
           transform: scale(1);
           opacity: 0;
         }
-        12% {
-          opacity: 0.52;
+        14% {
+          opacity: 0.9;
         }
-        78% {
-          transform: scale(1.48);
-          opacity: 0;
-        }
+        80%,
         100% {
           transform: scale(1.48);
           opacity: 0;
         }
       }
+      /* fora da tela, tudo o que é do símbolo fica parado */
+      .hero-stage:not(.in-view) .hero-vivo,
+      .hero-stage:not(.in-view) .hero-vivo * {
+        animation-play-state: paused !important;
+      }
 
-      .stage-tap-echo {
-        transform-origin: 0px 0px;
+      /* Hero Ramo opening choreography
+         As três frentes nascem no dorso do C e abrem para os dois lados, a de dentro primeiro.
+         A de fora não para: passa do alto do C e vira o ramo; cada folha brota quando a linha chega nela.
+         Arco de fora e ramo são um contorno só (.hero-arc-3), então a linha não tem emenda.
+         As frentes são traços largos vistos pela silhueta do símbolo (clipPath #heroSilhueta);
+         quando a abertura termina, as formas simples (.hero-formas) assumem e as frentes somem. */
+      .hero-desenho {
         opacity: 0;
       }
-      .hero-stage.pinging .stage-tap-echo {
-        animation: tapWave 1.15s var(--ease) forwards;
+      .hero-frente {
+        fill: none;
+        stroke: #6a1b2b;
+        stroke-linecap: round;
       }
-      @keyframes tapWave {
-        0% {
-          transform: scale(1);
-          opacity: 0.72;
-        }
-        100% {
-          transform: scale(1.56);
-          opacity: 0;
-        }
-      }
-
-      /* Hero Ramo opening choreography */
-      .hero-arc {
-        transform-origin: 0px 0px;
-        transition: opacity 0.4s ease;
-      }
-      .hero-stem {
-        transition: stroke-dashoffset 0.9s var(--ease), opacity 0.4s ease;
-      }
+      /* Folhas: cada uma é uma camada pequena, posicionada sobre o símbolo e presa na própria base
+         (transform-origin), para brotar da linha e balançar sem escorregar nem redesenhar o símbolo.
+         São dois níveis porque cada nível leva uma animação só: o de dentro brota, o de fora balança.
+         Com as duas no mesmo elemento, o navegador volta a calcular o balanço quadro a quadro. */
       .hero-leaf {
-        transform-box: fill-box;
-        transform-origin: 15% 85%;
-        transition: transform 0.5s var(--ease-spring), opacity 0.4s ease;
+        position: absolute;
       }
-      .js .hero-stage:not(.bloomed) .hero-arc {
+      .hero-leaf svg {
+        display: block;
+        width: 100%;
+        height: 100%;
+        overflow: visible;
+      }
+      .hero-leaf path {
+        fill: #b5694b;
+      }
+      .hero-leaf-1 {
+        left: 43.899%;
+        top: 17.08%;
+        width: 6.917%;
+        height: 8.439%;
+      }
+      .hero-leaf-1,
+      .hero-leaf-1 svg {
+        transform-origin: 13.02% 90.07%;
+      }
+      .hero-leaf-2 {
+        left: 52.333%;
+        top: 22.859%;
+        width: 7.732%;
+        height: 7.263%;
+      }
+      .hero-leaf-2,
+      .hero-leaf-2 svg {
+        transform-origin: 11.26% 11.53%;
+      }
+      .hero-leaf-3 {
+        left: 60.997%;
+        top: 19.77%;
+        width: 10.607%;
+        height: 6.088%;
+      }
+      .hero-leaf-3,
+      .hero-leaf-3 svg {
+        transform-origin: 8.21% 82.48%;
+      }
+      .hero-leaf-4 {
+        left: 71.217%;
+        top: 28.31%;
+        width: 10.869%;
+        height: 7.495%;
+      }
+      .hero-leaf-4,
+      .hero-leaf-4 svg {
+        transform-origin: 8.01% 12.2%;
+      }
+      /* Antes da abertura o símbolo já vem oculto do HTML (classe "espera"). Assim ele não aparece pronto e some
+         quando o script chega atrasado, em conexão lenta. Sem JavaScript, o <noscript> do <head> mostra tudo. */
+      .hero-stage.espera .hero-formas,
+      .hero-stage.espera .hero-leaf,
+      .hero-stage.espera .hero-guia {
         opacity: 0;
-        transform: scale(0.9);
       }
-      .js .hero-stage.bloomed .hero-arc {
-        animation: arcRadiate 0.8s var(--ease) both;
+      /* passagem sem salto: as formas simples entram por cima das frentes; só depois as frentes saem por baixo */
+      .js .hero-stage.bloomed .hero-formas {
+        animation: heroAguarda 2.3s linear;
       }
-      .js .hero-stage.bloomed .hero-arc-1 {
-        animation-delay: 0.08s;
+      .js .hero-stage.bloomed .hero-desenho {
+        animation: heroDesenhando 2.58s linear;
       }
-      .js .hero-stage.bloomed .hero-arc-2 {
-        animation-delay: 0.22s;
-      }
-      .js .hero-stage.bloomed .hero-arc-3 {
-        animation-delay: 0.36s;
-      }
-      @keyframes arcRadiate {
-        from {
+      @keyframes heroAguarda {
+        from,
+        87.83% {
           opacity: 0;
-          transform: scale(0.88);
         }
         to {
           opacity: 1;
-          transform: scale(1);
         }
       }
-      .js .hero-stage:not(.bloomed) .hero-leaf {
-        opacity: 0;
-        transform: scale(0.1) rotate(-18deg);
+      @keyframes heroDesenhando {
+        from,
+        89.15% {
+          opacity: 1;
+        }
+        to {
+          opacity: 0;
+        }
       }
-      .js .hero-stage.bloomed .hero-leaf {
-        animation: leafBloom 0.7s var(--ease-spring) both;
+      .js .hero-stage.bloomed .hero-frente-1 {
+        animation: heroFrente1 1.15s cubic-bezier(0.35, 0.45, 0.65, 1) 0.1s both;
       }
-      .js .hero-stage.bloomed .hero-leaf-1 {
-        animation-delay: 0.88s;
+      .js .hero-stage.bloomed .hero-frente-2 {
+        animation: heroFrente2 1.3s cubic-bezier(0.35, 0.45, 0.65, 1) 0.24s both;
       }
-      .js .hero-stage.bloomed .hero-leaf-2 {
+      .js .hero-stage.bloomed .hero-frente-3 {
+        animation: heroFrente3 1.6s cubic-bezier(0.35, 0.45, 0.65, 1) 0.38s both;
+      }
+      @keyframes heroFrente1 {
+        from {
+          stroke-dasharray: 0 49.46;
+          stroke-dashoffset: -24.73;
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        to {
+          stroke-dasharray: 49.46 49.46;
+          stroke-dashoffset: 0;
+          opacity: 1;
+        }
+      }
+      @keyframes heroFrente2 {
+        from {
+          stroke-dasharray: 0 111.56;
+          stroke-dashoffset: -55.78;
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        to {
+          stroke-dasharray: 111.56 111.56;
+          stroke-dashoffset: 0;
+          opacity: 1;
+        }
+      }
+      @keyframes heroFrente3 {
+        from {
+          stroke-dasharray: 0 201.29;
+          stroke-dashoffset: -100.64;
+          opacity: 0;
+        }
+        20% {
+          opacity: 1;
+        }
+        to {
+          stroke-dasharray: 201.29 201.29;
+          stroke-dashoffset: 0;
+          opacity: 1;
+        }
+      }
+      .js .hero-stage.bloomed .hero-guia {
+        animation: heroGuia 1.6s cubic-bezier(0.35, 0.45, 0.65, 1) 0.55s both;
+      }
+      @keyframes heroGuia {
+        from {
+          stroke-dasharray: 0 400;
+          stroke-dashoffset: -65.79;
+          opacity: 0;
+        }
+        20% {
+          opacity: 0.72;
+        }
+        to {
+          stroke-dasharray: 257.52 400;
+          stroke-dashoffset: 62.97;
+          opacity: 0.72;
+        }
+      }
+      .js .hero-stage.bloomed .hero-leaf svg {
+        animation: leafBloom 0.7s var(--ease-spring) backwards;
+      }
+      .js .hero-stage.bloomed .hero-leaf-1 svg {
         animation-delay: 1s;
       }
-      .js .hero-stage.bloomed .hero-leaf-3 {
-        animation-delay: 1.12s;
+      .js .hero-stage.bloomed .hero-leaf-2 svg {
+        animation-delay: 1.15s;
       }
-      .js .hero-stage.bloomed .hero-leaf-4 {
-        animation-delay: 1.24s;
+      .js .hero-stage.bloomed .hero-leaf-3 svg {
+        animation-delay: 1.32s;
+      }
+      .js .hero-stage.bloomed .hero-leaf-4 svg {
+        animation-delay: 1.64s;
       }
       @keyframes leafBloom {
         from {
@@ -785,6 +912,13 @@
           opacity: 1;
           transform: scale(1) rotate(0deg);
         }
+      }
+      /* Se o texto já estava na tela quando o script chegou, ele não é escondido para entrar de novo */
+      .hero-sem-entrada .line-inner,
+      .hero-sem-entrada .hero-lead,
+      .hero-sem-entrada .hero-ctas,
+      .hero-sem-entrada .hero-trust {
+        animation: none !important;
       }
 
       /* ======================================================
@@ -817,6 +951,10 @@
       }
       .walk-stem {
         transition: stroke-dashoffset 0.14s linear;
+      }
+      .js .walk-stem:not(.viva) {
+        opacity: 0;
+        transition: none;
       }
       .walk-leaf {
         transform-origin: 0px 0px;
@@ -1994,8 +2132,8 @@
           transition-duration: 0.01ms !important;
         }
         .js .reveal,
-        .js .hero-stage:not(.bloomed) .hero-arc,
-        .js .hero-stage:not(.bloomed) .hero-leaf,
+        .hero-stage.espera .hero-formas,
+        .hero-stage.espera .hero-leaf,
         .js .walk-leaf:not(.bloomed),
         .js .walk-leaf-down:not(.bloomed) {
           opacity: 1 !important;
@@ -2065,9 +2203,12 @@
         position: absolute;
         z-index: 0;
         top: 50%;
-        right: -325px;
-        width: 1210px;
-        height: 1258px;
+        /* o símbolo cabe inteiro na tela: fica do lado direito do conteúdo (que tem 1210px), sem vazar pela borda
+           nem ser cortado embaixo. O tamanho acompanha a altura da tela (--palco). A ponta da última folha fica a
+           31,17% da largura do palco, à direita do centro: daí o 0.8117 (0,5 + 0,3117). */
+        left: min(calc(50% + 645px - 0.8117 * var(--palco)), calc(100% - 32px - 0.8117 * var(--palco)));
+        width: var(--palco);
+        height: calc(var(--palco) * 1.0392);
         transform: translateY(-50%);
         display: grid;
         cursor: default;
@@ -2076,42 +2217,19 @@
       .hero--fundo .hero-arc {
         fill: #e7d9d8;
       }
-      .hero--fundo .hero-stem {
+      .hero--fundo .hero-frente {
         stroke: #e7d9d8;
       }
-      .hero--fundo .hero-leaf {
+      .hero--fundo .hero-leaf path {
         fill: #f0e0d6;
       }
-      .hero--fundo .echo-wave {
+      .hero--fundo .hero-eco path {
         stroke: #dfcbc6;
-        stroke-width: 2px;
-        animation-name: ecoDeFundo;
-        animation-duration: 6.4s;
       }
-      .hero--fundo .echo-wave-2 {
-        animation-delay: 3.2s;
-      }
-      @keyframes ecoDeFundo {
-        0% {
-          transform: scale(1);
-          opacity: 0;
-        }
-        14% {
-          opacity: 0.9;
-        }
-        80%,
-        100% {
-          transform: scale(1.48);
-          opacity: 0;
-        }
-      }
-      /* vida contínua, bem lenta: o símbolo respira e as folhas balançam */
-      .hero--fundo .hero-stage-svg {
-        transform-origin: 50% 52%;
+      /* vida contínua, bem lenta: o símbolo respira e as folhas balançam (cada folha presa na própria base) */
+      .hero--fundo .hero-vivo {
+        transform-origin: 50% 52.83%;
         animation: simboloRespira 12s ease-in-out infinite alternate;
-      }
-      .hero--fundo .hero-stage:not(.in-view) .hero-stage-svg {
-        animation-play-state: paused;
       }
       @keyframes simboloRespira {
         from {
@@ -2122,19 +2240,19 @@
         }
       }
       .js .hero--fundo .hero-stage.bloomed .hero-leaf {
-        animation: leafBloom 0.7s var(--ease-spring) both, folhaBalanca 6.5s ease-in-out infinite alternate;
+        animation: folhaBalanca 6.5s ease-in-out infinite alternate;
       }
       .js .hero--fundo .hero-stage.bloomed .hero-leaf-1 {
-        animation-delay: 0.88s, 2.4s;
+        animation-delay: 2.6s;
       }
       .js .hero--fundo .hero-stage.bloomed .hero-leaf-2 {
-        animation-delay: 1s, 3.1s;
+        animation-delay: 3.3s;
       }
       .js .hero--fundo .hero-stage.bloomed .hero-leaf-3 {
-        animation-delay: 1.12s, 2.7s;
+        animation-delay: 2.9s;
       }
       .js .hero--fundo .hero-stage.bloomed .hero-leaf-4 {
-        animation-delay: 1.24s, 3.5s;
+        animation-delay: 3.7s;
       }
       @keyframes folhaBalanca {
         from {
@@ -2171,6 +2289,7 @@
       }
       @media (max-width: 1120px) {
         .hero--fundo .hero-stage {
+          left: auto;
           width: 1040px;
           height: 1081px;
           right: -330px;
@@ -2193,6 +2312,32 @@
           height: 790px;
           right: -430px;
           top: 52%;
+        }
+      }
+
+      /* O divisor sobe por cima do fim da primeira seção. Antes ele ficava logo abaixo, com fundo próprio, e o símbolo
+         era cortado em linha reta antes de chegar na linha ondulada, deixando uma faixa vazia entre os dois. */
+      .walking-divider {
+        background: transparent;
+        margin-top: calc(-1 * clamp(54px, 5.4vw, 84px));
+      }
+
+      /* Largura do conteúdo: 1210px (era 1072px: os 1200px do original menos as margens laterais de 64px) */
+      :root {
+        --max: 1338px;
+      }
+      /* Primeira seção mais alta no computador: ocupa a tela inteira (até 1000px), para a mensagem principal respirar */
+      .hero--fundo {
+        --palco: 940px;
+      }
+      @media (min-width: 921px) {
+        .hero--fundo {
+          min-height: min(100svh, 1000px);
+        }
+      }
+      @supports (height: 1svh) {
+        .hero--fundo {
+          --palco: clamp(940px, 112svh, 1080px);
         }
       }
 
@@ -2370,40 +2515,46 @@
         opacity: 0;
         margin: 0;
       }
+      /* A caixa de marcar é uma folha lisa, como as do símbolo: só o contorno enquanto está vazia;
+         cheia, em terracota, e com o visto quando a pessoa marca */
       .signal-box {
-        width: 26px;
-        height: 26px;
+        width: 32px;
+        height: 32px;
         flex: none;
         display: grid;
         place-items: center;
-        border-radius: 8px;
+        border-radius: 26px 3px 26px 3px;
         border: 1.5px solid var(--cobre);
         background: var(--creme);
-        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.35s var(--ease-spring);
+        transition: background-color 0.2s ease, border-color 0.2s ease, transform 0.4s var(--ease-spring);
       }
       .signal-box svg {
-        width: 16px;
-        height: 16px;
+        width: 18px;
+        height: 18px;
+        overflow: visible;
       }
       .signal-box path {
         fill: none;
-        stroke: var(--creme);
-        stroke-width: 2.2;
         stroke-linecap: round;
         stroke-linejoin: round;
+      }
+      .signal-box .signal-visto {
+        stroke: var(--creme);
+        stroke-width: 2.2;
         stroke-dasharray: 15;
         stroke-dashoffset: 15;
         transition: stroke-dashoffset 0.25s ease 0.05s;
       }
       .signal-check:hover .signal-box {
-        border-color: var(--vinho);
+        border-color: var(--terracota);
+        transform: rotate(-4deg);
       }
       .signal-check input:checked ~ .signal-box {
-        background: var(--vinho);
-        border-color: var(--vinho);
-        transform: scale(1.06);
+        background: var(--terracota);
+        border-color: var(--terracota);
+        transform: scale(1.08) rotate(-6deg);
       }
-      .signal-check input:checked ~ .signal-box path {
+      .signal-check input:checked ~ .signal-box .signal-visto {
         stroke-dashoffset: 0;
       }
       .signal-check input:checked ~ .signal-text {
@@ -2465,8 +2616,8 @@
         padding: 24px 0 0 24px;
       }
       .estampa-peek {
-        top: 0;
-        left: 0;
+        top: 12px;
+        left: 12px;
         right: 24px;
         bottom: 24px;
         width: auto;
@@ -2504,12 +2655,36 @@
           padding: 16px 0 0 16px;
         }
         .estampa-peek {
-          top: 0;
-          left: 0;
           right: 16px;
           bottom: 16px;
           width: auto;
           height: auto;
+        }
+      }
+
+      /* Menu com os nomes da revisão de texto ("Consulta e ultrassom", "Onde atendo"): cada nome fica em uma linha só,
+         e a cápsula flutuante ganha largura para caber */
+      .nav-links a {
+        white-space: nowrap;
+      }
+      @media (min-width: 921px) {
+        .site-header.is-floating .nav-shell {
+          max-width: 740px;
+        }
+      }
+      @media (min-width: 921px) and (max-width: 1060px) {
+        .nav-links,
+        .site-header.is-floating .nav-links {
+          gap: 18px;
+        }
+      }
+      @media (min-width: 921px) and (max-width: 1000px) {
+        .nav-links,
+        .site-header.is-floating .nav-links {
+          gap: 12px;
+        }
+        .nav-links a {
+          font-size: 13.5px;
         }
       }
 
@@ -2526,6 +2701,36 @@
         text-transform: none;
       }
     </style>
+    <script>
+      // Em conexão lenta, o começo da página pode ser desenhado antes de o script do fim da página chegar.
+      // 1. A classe "js" entra já aqui: o que espera o script para entrar com efeito (blocos .reveal, folhas e
+      //    linha do divisor) nasce no estado inicial, em vez de aparecer pronto e sumir quando o script chega.
+      //    Se o script principal não chegar em 4 s, a classe sai e tudo aparece sem efeito.
+      document.documentElement.classList.add("js");
+      setTimeout(function () {
+        if (!window.__scriptChegou) document.documentElement.classList.remove("js");
+      }, 4000);
+      // 2. Fica anotado se o título já apareceu em algum quadro; o script principal consulta isso.
+      (function espera() {
+        if (window.__scriptChegou) return;
+        if (document.getElementById("titulo-hero")) {
+          window.__tituloNaTela = true;
+          return;
+        }
+        requestAnimationFrame(espera);
+      })();
+    </script>
+    <noscript>
+      <style>
+        .hero-stage.espera .hero-formas,
+        .hero-stage.espera .hero-leaf {
+          opacity: 1;
+        }
+        .hero-stage.espera .hero-guia {
+          opacity: 0.72;
+        }
+      </style>
+    </noscript>
   </head>
 
   <body>
@@ -2693,10 +2898,10 @@
         </a>
 
         <nav class="nav-links" aria-label="Navegação principal">
-          <a href="#caminho">Como funciona</a>
-          <a href="#cuidado">Ultrassom</a>
+          <a href="#caminho">Atendimento</a>
+          <a href="#cuidado">Consulta e ultrassom</a>
           <a href="#sobre">Sobre</a>
-          <a href="#onde">Onde atende</a>
+          <a href="#onde">Onde atendo</a>
           <a href="#duvidas">Dúvidas</a>
         </nav>
 
@@ -2708,12 +2913,12 @@
         <a
           class="btn btn-primary nav-cta"
           data-cta="header"
-          href="https://wa.me/5575991510262?text=Ol%C3%A1%2C%20Dra.%20Caroline!%20Gostaria%20de%20agendar%20uma%20consulta%20ou%20exame."
+          href="https://wa.me/5575991510262?text=Ol%C3%A1%2C%20Dra.%20Caroline!%20Gostaria%20de%20agendar%20uma%20consulta%20ou%20um%20ultrassom."
           target="_blank"
           rel="noopener"
         >
           <svg width="15" height="15" aria-hidden="true"><use href="#icon-wa" /></svg>
-          <span>Agendar<span class="cta-extra">&nbsp;consulta</span></span>
+          <span>Agendar</span>
         </a>
       </div>
     </header>
@@ -2727,25 +2932,25 @@
         <span class="rail-dot"></span>
         <span class="rail-label">Início</span>
       </a>
-      <a class="rail-node" href="#sinais" data-section="sinais" aria-label="Quando procurar">
+      <a class="rail-node" href="#sinais" data-section="sinais" aria-label="Situações">
         <span class="rail-dot"></span>
-        <span class="rail-label">Sinais</span>
+        <span class="rail-label">Situações</span>
       </a>
-      <a class="rail-node" href="#caminho" data-section="caminho" aria-label="Como funciona">
+      <a class="rail-node" href="#caminho" data-section="caminho" aria-label="Atendimento">
         <span class="rail-dot"></span>
-        <span class="rail-label">Como funciona</span>
+        <span class="rail-label">Atendimento</span>
       </a>
-      <a class="rail-node" href="#cuidado" data-section="cuidado" aria-label="Ultrassonografia">
+      <a class="rail-node" href="#cuidado" data-section="cuidado" aria-label="Consulta e ultrassom">
         <span class="rail-dot"></span>
-        <span class="rail-label">Ultrassom</span>
+        <span class="rail-label">Consulta e ultrassom</span>
       </a>
       <a class="rail-node" href="#sobre" data-section="sobre" aria-label="Sobre">
         <span class="rail-dot"></span>
         <span class="rail-label">Sobre</span>
       </a>
-      <a class="rail-node" href="#onde" data-section="onde" aria-label="Onde atende">
+      <a class="rail-node" href="#onde" data-section="onde" aria-label="Onde atendo">
         <span class="rail-dot"></span>
-        <span class="rail-label">Onde atende</span>
+        <span class="rail-label">Onde atendo</span>
       </a>
       <a class="rail-node" href="#duvidas" data-section="duvidas" aria-label="Dúvidas">
         <span class="rail-dot"></span>
@@ -2757,117 +2962,76 @@
       <!-- HERO — SPACIOUS EDITORIAL OPENING -->
       <section class="hero hero--fundo" aria-labelledby="titulo-hero">
         <!-- O símbolo vivo vira o fundo da primeira tela -->
-        <div class="hero-stage in-view" id="heroStage" aria-hidden="true">
-              <svg class="hero-stage-svg" viewBox="-102 -106 204 212">
-                <g id="heroRamoGroup" transform="translate(0 6) scale(1.48)">
-                  <!-- Mathematically exact concentric echo waves -->
-                  <path
-                    class="echo-wave"
-                    d="M -13.901 -38.192 A 40.643 40.643 0 1 0 29.236 28.233"
-                    fill="none"
-                    stroke="#B5694B"
-                    stroke-width="1.2"
-                    stroke-linecap="round"
-                    vector-effect="non-scaling-stroke"
-                  />
-                  <path
-                    class="echo-wave echo-wave-2"
-                    d="M -13.901 -38.192 A 40.643 40.643 0 1 0 29.236 28.233"
-                    fill="none"
-                    stroke="#DCCFC4"
-                    stroke-width="1.15"
-                    stroke-linecap="round"
-                    vector-effect="non-scaling-stroke"
-                  />
-                  <path
-                    class="stage-tap-echo"
-                    d="M -13.901 -38.192 A 40.643 40.643 0 1 0 29.236 28.233"
-                    fill="none"
-                    stroke="#6A1B2B"
-                    stroke-width="1.4"
-                    stroke-linecap="round"
-                    vector-effect="non-scaling-stroke"
-                  />
-                  <!-- Exact 4th harmonic guide arc -->
-                  <path
-                    d="M -18.418 -50.602 A 53.85 53.85 0 1 0 38.737 37.408"
-                    fill="none"
-                    stroke="#DCCFC4"
-                    stroke-width="0.9"
-                    stroke-linecap="round"
-                    opacity="0.72"
-                    vector-effect="non-scaling-stroke"
-                  />
-                  <path
-                    class="hero-arc hero-arc-1"
-                    d="M4.271 -15.938A16.5 16.5 0 1 0 4.271 15.938A0.62 0.62 0 0 0 3.95 14.741A14.757 14.757 0 1 1 3.95 -14.741A0.62 0.62 0 0 0 4.271 -15.938Z"
-                    fill="#6A1B2B"
-                  />
-                  <path
-                    class="hero-arc hero-arc-2"
-                    d="M12.691 -26.02A28.95 28.95 0 1 0 12.691 26.02A0.411 0.411 0 0 0 12.331 25.282A27.24 27.24 0 1 1 12.331 -25.282A0.411 0.411 0 0 0 12.691 -26.02Z"
-                    fill="#6A1B2B"
-                  />
-                  <path
-                    class="hero-arc hero-arc-3"
-                    d="M-14.16 -38.903A41.4 41.4 0 1 0 29.781 28.759A0.757 0.757 0 0 0 28.692 27.708A39.661 39.661 0 1 1 -13.642 -37.481Z"
-                    fill="#6A1B2B"
-                  />
-                  <path
-                    class="hero-stem"
-                    id="heroStem"
-                    d="M-13.901 -38.192C-13.323 -38.394 -11.605 -39.035 -10.435 -39.402C-9.265 -39.768 -8.08 -40.105 -6.88 -40.392C-5.68 -40.679 -4.464 -40.926 -3.236 -41.123C-2.009 -41.32 -0.766 -41.474 0.484 -41.575C1.734 -41.677 2.997 -41.731 4.264 -41.732C5.53 -41.733 6.807 -41.685 8.083 -41.582C9.359 -41.479 10.641 -41.325 11.919 -41.114C13.196 -40.904 14.477 -40.641 15.747 -40.321C17.018 -40.001 18.288 -39.627 19.542 -39.196C20.797 -38.765 22.047 -38.279 23.276 -37.737C24.506 -37.194 25.726 -36.596 26.921 -35.942C28.115 -35.288 29.858 -34.168 30.445 -33.813"
-                    fill="none"
-                    stroke="#6A1B2B"
-                    stroke-width="1.5"
-                    stroke-linecap="round"
-                    stroke-linejoin="round"
-                  />
-                  <path
-                    class="hero-leaf hero-leaf-1"
-                    d="M-7.168 -40.322C-3.422 -41.018 0.175 -45.939 -0.087 -50.01C-4.045 -49.024 -7.642 -44.102 -7.168 -40.322Z"
-                    fill="#B5694B"
-                  />
-                  <path
-                    class="hero-leaf hero-leaf-2"
-                    d="M4.416 -41.732C4.58 -38.085 8.775 -34.019 12.673 -33.728C12.261 -37.616 8.066 -41.682 4.416 -41.732Z"
-                    fill="#B5694B"
-                  />
-                  <path
-                    class="hero-leaf hero-leaf-3"
-                    d="M16.358 -40.163C20.43 -38.826 26.638 -41.739 28.579 -45.897C24.141 -47.063 17.932 -44.15 16.358 -40.163Z"
-                    fill="#B5694B"
-                  />
-                  <path
-                    class="hero-leaf hero-leaf-4"
-                    d="M30.445 -33.813C31.573 -29.186 37.964 -25.037 43.027 -25.645C41.522 -30.517 35.131 -34.666 30.445 -33.813Z"
-                    fill="#B5694B"
-                  />
-                </g>
-              </svg>
+        <div class="hero-stage espera in-view" id="heroStage" aria-hidden="true">
+              <div class="hero-vivo">
+                <!-- Eco: cada onda é uma camada própria (só muda transform e opacity) -->
+                <svg class="hero-eco" viewBox="-61 -61 122 122">
+                  <path d="M-20.573 -56.524A60.152 60.152 0 1 0 43.269 41.785" />
+                </svg>
+                <svg class="hero-eco hero-eco-2" viewBox="-61 -61 122 122">
+                  <path d="M-20.573 -56.524A60.152 60.152 0 1 0 43.269 41.785" />
+                </svg>
+                <svg class="hero-stage-svg" viewBox="-102 -106 204 212">
+                  <defs>
+                    <!-- Silhueta do símbolo: é por ela que as frentes da abertura aparecem -->
+                    <clipPath id="heroSilhueta">
+                      <path d="M4.271 -15.938A16.5 16.5 0 1 0 4.271 15.938A0.62 0.62 0 0 0 3.95 14.741A14.757 14.757 0 1 1 3.95 -14.741A0.62 0.62 0 0 0 4.271 -15.938Z" />
+                      <path d="M12.691 -26.02A28.95 28.95 0 1 0 12.691 26.02A0.411 0.411 0 0 0 12.331 25.282A27.24 27.24 0 1 1 12.331 -25.282A0.411 0.411 0 0 0 12.691 -26.02Z" />
+                      <path d="M29.781 28.759A41.4 41.4 0 1 1 -17.47 -37.533C-16.48 -37.994 -15.471 -38.416 -14.452 -38.807C-13.434 -39.198 -12.406 -39.56 -11.369 -39.896C-10.328 -40.234 -9.278 -40.546 -8.22 -40.827C-6.968 -41.159 -5.704 -41.443 -4.43 -41.678C-3.145 -41.914 -1.851 -42.1 -0.551 -42.233C0.761 -42.367 2.079 -42.447 3.398 -42.473C4.731 -42.499 6.065 -42.469 7.396 -42.384C8.741 -42.297 10.083 -42.153 11.416 -41.952C12.766 -41.749 14.107 -41.488 15.434 -41.17C16.777 -40.848 18.107 -40.467 19.418 -40.03C20.746 -39.587 22.054 -39.086 23.338 -38.528C24.64 -37.963 25.917 -37.341 27.164 -36.663C28.428 -35.977 29.662 -35.234 30.86 -34.438A0.75 0.75 0 0 1 30.031 -33.188C28.869 -33.96 27.673 -34.68 26.448 -35.345C25.239 -36.002 24.002 -36.605 22.741 -37.152C21.497 -37.692 20.229 -38.178 18.943 -38.607C17.673 -39.031 16.385 -39.399 15.084 -39.711C13.799 -40.02 12.5 -40.272 11.193 -40.469C9.902 -40.663 8.602 -40.803 7.299 -40.887C6.011 -40.97 4.718 -40.999 3.427 -40.973C2.149 -40.948 0.873 -40.871 -0.399 -40.741C-1.659 -40.612 -2.913 -40.432 -4.158 -40.203C-5.394 -39.975 -6.621 -39.699 -7.836 -39.377C-8.867 -39.103 -9.889 -38.797 -10.902 -38.462C-11.912 -38.128 -12.912 -37.766 -13.898 -37.37C-14.879 -36.977 -15.847 -36.55 -16.793 -36.079A39.661 39.661 0 1 0 28.692 27.708A0.757 0.757 0 0 1 29.781 28.759Z" />
+                    </clipPath>
+                  </defs>
+                  <g id="heroRamoGroup" transform="translate(0 6) scale(1.48)">
+                    <!-- Exact 4th harmonic guide arc -->
+                    <path class="hero-guia" d="M -18.418 -50.602 A 53.85 53.85 0 1 0 38.737 37.408" fill="none" stroke="#DCCFC4" stroke-width="0.105" stroke-linecap="round" opacity="0.72" />
+                    <!-- Abertura: frentes que nascem no dorso do C e abrem para os dois lados (somem ao terminar) -->
+                    <g class="hero-desenho" clip-path="url(#heroSilhueta)">
+                      <path class="hero-frente hero-frente-1" d="M2.719 13.733A14 14 0 1 1 2.719 -13.733" stroke-width="7.4" />
+                      <path class="hero-frente hero-frente-2" d="M12.56 24.127A27.2 27.2 0 1 1 12.56 -24.127" stroke-width="6.6" />
+                      <path class="hero-frente hero-frente-3" d="M31.311 28.59A42.4 42.4 0 1 1 29.666 -30.294" stroke-width="10" />
+                    </g>
+                    <!-- O símbolo em si. Arco de fora e ramo são um contorno só, sem emenda -->
+                    <g class="hero-formas">
+                      <path class="hero-arc hero-arc-1" d="M4.271 -15.938A16.5 16.5 0 1 0 4.271 15.938A0.62 0.62 0 0 0 3.95 14.741A14.757 14.757 0 1 1 3.95 -14.741A0.62 0.62 0 0 0 4.271 -15.938Z" fill="#6A1B2B" />
+                      <path class="hero-arc hero-arc-2" d="M12.691 -26.02A28.95 28.95 0 1 0 12.691 26.02A0.411 0.411 0 0 0 12.331 25.282A27.24 27.24 0 1 1 12.331 -25.282A0.411 0.411 0 0 0 12.691 -26.02Z" fill="#6A1B2B" />
+                      <path class="hero-arc hero-arc-3" d="M29.781 28.759A41.4 41.4 0 1 1 -17.47 -37.533C-16.48 -37.994 -15.471 -38.416 -14.452 -38.807C-13.434 -39.198 -12.406 -39.56 -11.369 -39.896C-10.328 -40.234 -9.278 -40.546 -8.22 -40.827C-6.968 -41.159 -5.704 -41.443 -4.43 -41.678C-3.145 -41.914 -1.851 -42.1 -0.551 -42.233C0.761 -42.367 2.079 -42.447 3.398 -42.473C4.731 -42.499 6.065 -42.469 7.396 -42.384C8.741 -42.297 10.083 -42.153 11.416 -41.952C12.766 -41.749 14.107 -41.488 15.434 -41.17C16.777 -40.848 18.107 -40.467 19.418 -40.03C20.746 -39.587 22.054 -39.086 23.338 -38.528C24.64 -37.963 25.917 -37.341 27.164 -36.663C28.428 -35.977 29.662 -35.234 30.86 -34.438A0.75 0.75 0 0 1 30.031 -33.188C28.869 -33.96 27.673 -34.68 26.448 -35.345C25.239 -36.002 24.002 -36.605 22.741 -37.152C21.497 -37.692 20.229 -38.178 18.943 -38.607C17.673 -39.031 16.385 -39.399 15.084 -39.711C13.799 -40.02 12.5 -40.272 11.193 -40.469C9.902 -40.663 8.602 -40.803 7.299 -40.887C6.011 -40.97 4.718 -40.999 3.427 -40.973C2.149 -40.948 0.873 -40.871 -0.399 -40.741C-1.659 -40.612 -2.913 -40.432 -4.158 -40.203C-5.394 -39.975 -6.621 -39.699 -7.836 -39.377C-8.867 -39.103 -9.889 -38.797 -10.902 -38.462C-11.912 -38.128 -12.912 -37.766 -13.898 -37.37C-14.879 -36.977 -15.847 -36.55 -16.793 -36.079A39.661 39.661 0 1 0 28.692 27.708A0.757 0.757 0 0 1 29.781 28.759Z" fill="#6A1B2B" />
+                    </g>
+                  </g>
+                </svg>
+                <!-- Folhas: cada uma é uma camada própria, presa na base. A caixa de fora balança; o desenho de dentro brota -->
+                <div class="hero-leaf hero-leaf-1">
+                  <svg viewBox="-8.409 -51.21 9.535 12.088"><path d="M-7.168 -40.322C-3.422 -41.018 0.175 -45.939 -0.087 -50.01C-4.045 -49.024 -7.642 -44.102 -7.168 -40.322Z" /></svg>
+                </div>
+                <div class="hero-leaf hero-leaf-2">
+                  <svg viewBox="3.216 -42.932 10.657 10.404"><path d="M4.416 -41.732C4.58 -38.085 8.775 -34.019 12.673 -33.728C12.261 -37.616 8.066 -41.682 4.416 -41.732Z" /></svg>
+                </div>
+                <div class="hero-leaf hero-leaf-3">
+                  <svg viewBox="15.158 -47.357 14.621 8.721"><path d="M16.358 -40.163C20.43 -38.826 26.638 -41.739 28.579 -45.897C24.141 -47.063 17.932 -44.15 16.358 -40.163Z" /></svg>
+                </div>
+                <div class="hero-leaf hero-leaf-4">
+                  <svg viewBox="29.245 -35.123 14.982 10.736"><path d="M30.445 -33.813C31.573 -29.186 37.964 -25.037 43.027 -25.645C41.522 -30.517 35.131 -34.666 30.445 -33.813Z" /></svg>
+                </div>
+              </div>
             </div>
 
         <div class="wrap">
           <div class="hero-main">
             <div class="hero-copy">
               <h1 id="titulo-hero">
-                <span class="line-mask"><span class="line-inner">O primeiro passo</span></span>
-                <span class="line-mask"><span class="line-inner">é contar a</span></span>
+                <span class="line-mask"><span class="line-inner">Antes da tela,</span></span>
                 <span class="line-mask">
-                  <span class="line-inner"><em class="tone">sua história.</em></span>
+                  <span class="line-inner">eu escuto <em class="tone">você.</em></span>
                 </span>
               </h1>
 
               <p class="hero-lead">
-                Consultas médicas e exames de ultrassom feitos sem correria, explicando tudo em
-                português claro e sem deixar você sair com dúvidas.
+                Na consulta ou no ultrassom, eu escuto com calma e explico tudo em português claro. Você sai sabendo o próximo passo.
               </p>
 
               <div class="hero-ctas">
                 <a
                   class="btn btn-primary"
                   data-cta="hero"
-                  href="https://wa.me/5575991510262?text=Ol%C3%A1%2C%20Dra.%20Caroline!%20Gostaria%20de%20agendar%20uma%20consulta%20ou%20exame."
+                  href="https://wa.me/5575991510262?text=Ol%C3%A1%2C%20Dra.%20Caroline!%20Gostaria%20de%20agendar%20uma%20consulta%20ou%20um%20ultrassom."
                   target="_blank"
                   rel="noopener"
                 >
@@ -2973,60 +3137,58 @@
           <div class="sinais-intro reveal">
             <span class="kicker">Isso já aconteceu com você?</span>
             <h2 id="titulo-sinais" class="section-title">
-              Ninguém merece um exame feito no <em class="tone">silêncio.</em>
+              Sua história não cabe em <em class="tone">cinco minutos.</em>
             </h2>
           </div>
 
           <div class="sinais-opcoes" role="group" aria-labelledby="sinais-legenda">
             <div class="sinais-legenda">
-              <h3 id="sinais-legenda">Me conta o que você já viveu.</h3>
-              <p>Marque quantas quiser. Elas vão junto na sua mensagem, e a conversa já começa por aí.</p>
+              <h3 id="sinais-legenda">Me conta o que você já viveu</h3>
+              <p>Pode marcar quantas quiser. O que você marcar vai junto na sua mensagem do WhatsApp.</p>
             </div>
             <label class="signal-btn signal-check reveal">
-              <input type="checkbox" data-signal="fazer um ultrassom rápido demais e no silêncio" />
+              <input type="checkbox" data-signal="ultrassom feito às pressas, sem explicação" />
               <span class="signal-box" aria-hidden="true">
-                <svg viewBox="0 0 16 16"><path d="M3.4 8.6l3 3 6.2-6.8" /></svg>
+                <svg viewBox="0 0 16 16"><path class="signal-visto" d="M3.4 8.6l3 3 6.2-6.8" /></svg>
               </span>
-              <span class="signal-text">Fazer um ultrassom em cinco minutos, com o médico calado olhando só para a tela</span>
+              <span class="signal-text">Fazer um ultrassom em cinco minutos, sem ninguém explicar o que aparecia na tela</span>
             </label>
             <label class="signal-btn signal-check reveal">
-              <input type="checkbox" data-signal="sair com um laudo cheio de termos difíceis sem ninguém explicar" />
+              <input type="checkbox" data-signal="laudo cheio de termos difíceis, sem ninguém explicar" />
               <span class="signal-box" aria-hidden="true">
-                <svg viewBox="0 0 16 16"><path d="M3.4 8.6l3 3 6.2-6.8" /></svg>
+                <svg viewBox="0 0 16 16"><path class="signal-visto" d="M3.4 8.6l3 3 6.2-6.8" /></svg>
               </span>
               <span class="signal-text">Sair com um laudo cheio de termos difíceis e ir pesquisar no Google com medo</span>
             </label>
             <label class="signal-btn signal-check reveal">
-              <input type="checkbox" data-signal="consulta que acabou antes de conseguir explicar o que incomoda" />
+              <input type="checkbox" data-signal="consulta que acabou antes de eu explicar o que sentia" />
               <span class="signal-box" aria-hidden="true">
-                <svg viewBox="0 0 16 16"><path d="M3.4 8.6l3 3 6.2-6.8" /></svg>
+                <svg viewBox="0 0 16 16"><path class="signal-visto" d="M3.4 8.6l3 3 6.2-6.8" /></svg>
               </span>
-              <span class="signal-text">Sentir que a consulta acabou antes mesmo de você conseguir explicar o que incomoda</span>
+              <span class="signal-text">Sentir que a consulta acabou antes de você explicar o que incomoda</span>
             </label>
             <label class="signal-btn signal-check reveal">
-              <input type="checkbox" data-signal="conviver com uma dor ou sintoma há meses recebendo respostas apressadas" />
+              <input type="checkbox" data-signal="meses com uma dor ou um sintoma e respostas apressadas" />
               <span class="signal-box" aria-hidden="true">
-                <svg viewBox="0 0 16 16"><path d="M3.4 8.6l3 3 6.2-6.8" /></svg>
+                <svg viewBox="0 0 16 16"><path class="signal-visto" d="M3.4 8.6l3 3 6.2-6.8" /></svg>
               </span>
-              <span class="signal-text">Conviver com uma dor ou sintoma há meses e receber sempre respostas apressadas</span>
+              <span class="signal-text">Conviver há meses com uma dor ou um sintoma e receber sempre respostas apressadas</span>
             </label>
             <label class="signal-btn signal-check reveal">
-              <input type="checkbox" data-signal="vários exames soltos sem ninguém sentar junto para juntar as peças" />
+              <input type="checkbox" data-signal="vários exames soltos, sem ninguém juntar as peças" />
               <span class="signal-box" aria-hidden="true">
-                <svg viewBox="0 0 16 16"><path d="M3.4 8.6l3 3 6.2-6.8" /></svg>
+                <svg viewBox="0 0 16 16"><path class="signal-visto" d="M3.4 8.6l3 3 6.2-6.8" /></svg>
               </span>
-              <span class="signal-text">Fazer vários exames soltos sem ninguém sentar com você para juntar as peças</span>
+              <span class="signal-text">Acumular exames soltos, sem ninguém sentar com você para juntar as peças</span>
             </label>
           </div>
 
           <div class="empathy-prompt sinais-resultado reveal" id="empathyPrompt">
             <p class="empathy-count" id="empathyCountLabel" aria-live="polite">Nenhuma situação marcada</p>
             <p class="empathy-quote" id="empathyQuote">
-              Se você já passou por alguma dessas situações, o meu atendimento funciona de outro
-              jeito.
+              Se você já passou por alguma delas, logo abaixo eu mostro como atendo.
             </p>
-            <p class="sinais-dica" id="empathyHint"></p>
-            <a class="btn btn-primary" id="empathyCta" data-cta="sinais" href="https://wa.me/5575991510262?text=Ol%C3%A1%2C%20Dra.%20Caroline!%20Gostaria%20de%20agendar%20uma%20consulta%20ou%20exame." target="_blank" rel="noopener">
+            <a class="btn btn-primary" id="empathyCta" data-cta="sinais" href="https://wa.me/5575991510262?text=Ol%C3%A1%2C%20Dra.%20Caroline!%20Gostaria%20de%20agendar%20uma%20consulta%20ou%20um%20ultrassom." target="_blank" rel="noopener">
               <svg width="17" height="17" aria-hidden="true"><use href="#icon-wa" /></svg>
               Agendar pelo WhatsApp
             </a>
@@ -3045,8 +3207,7 @@
               </h2>
             </div>
             <p class="caminho-head-note">
-              Sem discurso bonito nem consulta cronometrada. É o básico da medicina bem feita, feito
-              com calma e respeito.
+              É o básico da medicina, feito com calma: ouvir, examinar, explicar e acompanhar.
             </p>
           </div>
 
@@ -3264,8 +3425,7 @@
                 <span class="chapter-kicker">01 · A conversa</span>
                 <h3 class="chapter-title">Você fala até terminar</h3>
                 <p class="chapter-desc">
-                  Antes do exame físico ou do ultrassom, eu quero entender o que trouxe você aqui,
-                  o que já foi tentado e o que está te preocupando de verdade.
+                  Antes de examinar, quero saber o que trouxe você aqui, o que já tentou e o que mais te preocupa.
                 </p>
               </article>
 
@@ -3276,24 +3436,22 @@
                 tabindex="0"
               >
                 <span class="chapter-kicker">02 · O ultrassom</span>
-                <h3 class="chapter-title">A tela vira conversa, não mistério</h3>
+                <h3 class="chapter-title">Você vê o exame e entende na hora</h3>
                 <p class="chapter-desc">
-                  Faço o exame com calma, olhando cada detalhe. Vou te contando o que estou vendo e
-                  respondo suas perguntas ali mesmo, sem aquele silêncio que dá ansiedade.
+                  Faço o exame com calma, olhando cada detalhe. Vou te contando o que estou vendo e respondo suas perguntas ali mesmo.
                 </p>
               </article>
 
               <article
                 class="chapter-card"
                 data-chapter="3"
-                data-quote="“Você sai sabendo o próximo passo.”"
+                data-quote="“Eu explico, e a gente decide junto.”"
                 tabindex="0"
               >
-                <span class="chapter-kicker">03 · A conduta</span>
-                <h3 class="chapter-title">Explicação sem jargão médico</h3>
+                <span class="chapter-kicker">03 · O plano</span>
+                <h3 class="chapter-title">Você sai sabendo o próximo passo</h3>
                 <p class="chapter-desc">
-                  Traduzo o laudo e a avaliação para uma linguagem simples. A gente decide junto o
-                  que precisa ser feito, sem pedido de exame à toa nem receita no piloto automático.
+                  Explico o laudo e a minha avaliação em português claro. Você entende o motivo de cada exame ou remédio antes de decidir.
                 </p>
               </article>
 
@@ -3304,10 +3462,9 @@
                 tabindex="0"
               >
                 <span class="chapter-kicker">04 · O retorno</span>
-                <h3 class="chapter-title">Acompanhamento de quem lembra do seu caso</h3>
+                <h3 class="chapter-title">Você volta para quem já conhece o seu caso</h3>
                 <p class="chapter-desc">
-                  Se precisar revisar resultados, acompanhar um sintoma ou tirar uma dúvida do
-                  plano, seguimos juntos no consultório ou por telemedicina.
+                  Para rever um resultado, acompanhar um sintoma ou tirar uma dúvida sobre o plano, é só voltar. Pode ser no consultório ou online.
                 </p>
               </article>
             </div>
@@ -3369,7 +3526,7 @@
 
         <div class="wrap clinical-wrap">
           <div class="clinical-head reveal">
-            <span class="kicker kicker-line">Exames e consultas</span>
+            <span class="kicker kicker-line">Consulta e ultrassom</span>
             <h2 id="titulo-cuidado" class="section-title">
               Técnica rigorosa, jeito de <em class="tone">gente.</em>
             </h2>
@@ -3378,39 +3535,36 @@
           <div class="clinical-split">
             <div class="clinical-quote-col">
               <blockquote class="clinical-quote reveal">
-                “Um bom exame não serve só para imprimir um papel. Ele serve para te dar paz e
-                ajudar a decidir o que fazer.”
+                “Um bom exame não é só um papel impresso. É entender o que está acontecendo e decidir o próximo passo.”
               </blockquote>
               <div class="clinical-sig reveal">
                 <svg width="26" height="28" aria-hidden="true"><use href="#ramo-claro" /></svg>
-                <span>Dra. Caroline Silva · CRM-BA 39.634</span>
+                <span>Dra. Caroline Silva · Médica · CRM-BA 39.634</span>
               </div>
             </div>
 
             <div class="clinical-pillars">
               <article class="pillar reveal">
-                <span class="pillar-kicker">01 · Ultrassonografia</span>
-                <h3>Exame feito com atenção aos detalhes</h3>
+                <span class="pillar-kicker">01 · Consulta médica</span>
+                <h3>Olhar para você, não só para o papel</h3>
                 <p>
-                  Tempo real dedicado a cada exame, sem fila apertada te apressando na sala de
-                  espera. Você entende o que foi avaliado antes mesmo de sair.
+                  Um laudo sozinho não conta a história inteira. Junto o que aparece na imagem com o que você sente, seus exames anteriores e a sua rotina.
                 </p>
                 <p class="pillar-list">
-                  <span>Exames</span>
-                  <mark class="todo">[PREENCHER: tipos de ultrassom que ela realiza]</mark>
+                  <span>Atendo</span>
+                  <mark class="todo">[PREENCHER: queixas e casos que ela atende em consulta; confirmar se entra “tratamento da dor”, que está na assinatura da logo]</mark>
                 </p>
               </article>
 
               <article class="pillar reveal">
-                <span class="pillar-kicker">02 · Consulta médica</span>
-                <h3>Olhar para você, não só para o papel</h3>
+                <span class="pillar-kicker">02 · Ultrassom</span>
+                <h3>Cada exame tem o seu tempo</h3>
                 <p>
-                  Um laudo sozinho não conta a história inteira. Cruzo o que aparece na imagem com
-                  o que você sente, seus exames anteriores e a sua rotina.
+                  Faço o ultrassom sem agenda apertada. Você entende o que foi visto antes de sair da sala.
                 </p>
                 <p class="pillar-list">
-                  <span>Atende</span>
-                  <mark class="todo">[PREENCHER: queixas e casos que ela atende em consulta]</mark>
+                  <span>Exames</span>
+                  <mark class="todo">[PREENCHER: tipos de ultrassom que ela realiza]</mark>
                 </p>
               </article>
             </div>
@@ -3454,15 +3608,12 @@
               Prazer, sou a <em class="tone">Dra. Caroline.</em>
             </h2>
             <p>
-              Acredito em uma medicina que não precisa ser fria para ser séria. Quem procura um
-              médico ou vai fazer um ultrassom quase sempre chega apreensivo, e a última coisa de
-              que precisa é pressa ou respostas secas.
+              Acredito em uma medicina que não precisa ser fria para ser séria. Quem agenda uma consulta ou um ultrassom quase sempre chega com alguma preocupação, e pressa só piora.
             </p>
             <p>
-              No consultório e nas consultas online, faço questão de reservar tempo para ouvir sua
-              história inteira, fazer o exame com calma e explicar tudo de um jeito que você
-              realmente entenda.
+              No consultório e online, reservo tempo para ouvir a sua história, examinar com calma e explicar tudo em português claro.
             </p>
+            <p><mark class="todo">[PREENCHER: onde se formou, especializações e há quanto tempo atende]</mark></p>
 
             <dl class="creds-strip">
               <div class="cred-item">
@@ -3471,7 +3622,7 @@
               </div>
               <div class="cred-item">
                 <dt>Atendimento</dt>
-                <dd>Presencial e Telemedicina</dd>
+                <dd>Presencial, em Feira de Santana, e online</dd>
               </div>
               <div class="cred-item">
                 <dt>Instagram</dt>
@@ -3494,13 +3645,12 @@
       <section id="onde" class="section-pad defer-section" aria-labelledby="titulo-onde">
         <div class="wrap split-asymmetric">
           <div class="faq-intro reveal">
-            <span class="kicker">Onde atende</span>
+            <span class="kicker">Onde atendo</span>
             <h2 id="titulo-onde" class="section-title">
-              No consultório ou por <em class="tone">videochamada.</em>
+              No consultório ou <em class="tone">online.</em>
             </h2>
             <p>
-              Ultrassonografias e exames físicos acontecem presencialmente, em Feira de Santana.
-              Primeiras conversas, revisão de laudos e retornos podem ser online.
+              Faço o ultrassom e o exame físico no consultório, em Feira de Santana. A primeira conversa, a revisão de exames e os retornos podem ser online.
             </p>
           </div>
 
@@ -3537,7 +3687,7 @@
 
             <article class="place reveal">
               <span class="chapter-kicker">Online</span>
-              <h3>Por videochamada</h3>
+              <h3>De onde você estiver</h3>
               <dl class="place-facts">
                 <div class="cred-item">
                   <dt>Serve para</dt>
@@ -3602,9 +3752,7 @@
               <div class="faq-panel open" id="faq-1">
                 <div class="faq-panel-inner">
                   <p>
-                    Sim. Durante e ao final do exame eu te explico o que foi visto em linguagem
-                    simples, tiro suas dúvidas e entrego o laudo completo para você e para o médico
-                    que acompanha o seu caso.
+                    Sim. Durante o exame e no final, eu explico em português claro o que foi visto e respondo suas perguntas. Você leva o laudo completo para mostrar a quem acompanha o seu caso.
                   </p>
                 </div>
               </div>
@@ -3625,9 +3773,7 @@
               <div class="faq-panel" id="faq-2">
                 <div class="faq-panel-inner">
                   <p>
-                    A telemedicina funciona muito bem para primeira conversa, revisão de exames já
-                    feitos e retornos. Quando for preciso fazer ultrassonografia ou exame físico,
-                    agendamos presencialmente.
+                    O online funciona bem para a primeira conversa, a revisão de exames já feitos e os retornos. Ultrassom e exame físico são sempre presenciais.
                   </p>
                 </div>
               </div>
@@ -3640,14 +3786,13 @@
                 aria-expanded="false"
                 aria-controls="faq-3"
               >
-                <span class="faq-question">Preciso de pedido médico para marcar?</span>
+                <span class="faq-question">Preciso de pedido médico para agendar?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-panel" id="faq-3">
                 <div class="faq-panel-inner">
                   <p>
-                    Para consulta médica, não precisa. Se você já tiver um pedido de ultrassom,
-                    laudos ou receitas antigas, basta levar no dia ou enviar antes pelo WhatsApp.
+                    Para consulta, não precisa. Para ultrassom, <mark class="todo">[PREENCHER: precisa ou não de pedido]</mark>. Se você tiver pedido, laudos ou receitas antigas, é só levar no dia ou enviar antes pelo WhatsApp.
                   </p>
                 </div>
               </div>
@@ -3661,16 +3806,14 @@
                 aria-controls="faq-4"
               >
                 <span class="faq-question">
-                  Como sei os horários, o endereço e se precisa de preparo?
+                  O ultrassom precisa de preparo?
                 </span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-panel" id="faq-4">
                 <div class="faq-panel-inner">
                   <p>
-                    É só chamar no WhatsApp. A equipe passa os horários livres, o endereço do
-                    consultório, as orientações de preparo (quando o exame pedir) e as informações
-                    sobre valores e recibo.
+                    Depende do tipo de ultrassom. Ao agendar pelo WhatsApp, você recebe as orientações de preparo, quando houver, junto com o horário e o endereço.
                   </p>
                 </div>
               </div>
@@ -3678,7 +3821,7 @@
 
             <div class="faq-item reveal">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-5">
-                <span class="faq-question">Atende por convênio? Quanto custa?</span>
+                <span class="faq-question">Você atende por convênio? Quanto custa?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-panel" id="faq-5">
@@ -3692,7 +3835,7 @@
 
             <div class="faq-item reveal">
               <button type="button" class="faq-trigger" aria-expanded="false" aria-controls="faq-6">
-                <span class="faq-question">Quanto tempo dura a consulta ou o exame?</span>
+                <span class="faq-question">Quanto tempo dura a consulta ou o ultrassom?</span>
                 <span class="faq-icon" aria-hidden="true"></span>
               </button>
               <div class="faq-panel" id="faq-6">
@@ -3737,17 +3880,16 @@
           </svg>
           <span class="kicker reveal">Agendamento</span>
           <h2 id="titulo-final" class="reveal">
-            Vamos conversar com <em class="tone">calma?</em>
+            O primeiro passo é contar a <em class="tone">sua&nbsp;história.</em>
           </h2>
           <p class="reveal">
-            Me chama no WhatsApp para ver os horários disponíveis para consulta ou ultrassom,
-            presencial ou online.
+            Me chama no WhatsApp para ver os horários de consulta e de ultrassom, presenciais ou online.
           </p>
           <div class="reveal">
             <a
               class="btn btn-primary"
               data-cta="final"
-              href="https://wa.me/5575991510262?text=Ol%C3%A1%2C%20Dra.%20Caroline!%20Gostaria%20de%20agendar%20uma%20consulta%20ou%20exame."
+              href="https://wa.me/5575991510262?text=Ol%C3%A1%2C%20Dra.%20Caroline!%20Gostaria%20de%20agendar%20uma%20consulta%20ou%20um%20ultrassom."
               target="_blank"
               rel="noopener"
             >
@@ -3792,8 +3934,7 @@
         </a>
 
         <p class="footer-legal">
-          Conteúdo estritamente informativo, conforme Resolução CFM nº 2.336/2023. Este site não
-          substitui uma consulta médica: cada caso deve ser avaliado individualmente. ©
+          Este site é informativo e não substitui uma consulta médica. Cada caso precisa ser avaliado individualmente. Conteúdo conforme a Resolução CFM nº 2.336/2023. ©
           <span id="ano">2026</span> Dra. Caroline Silva · caroline.med.br
         </p>
       </div>
@@ -3808,36 +3949,21 @@
         const anoEl = document.getElementById("ano");
         if (anoEl) anoEl.textContent = String(new Date().getFullYear());
 
-        // 1. Hero Opening Choreography (O Ramo blooms + line-mask headline)
+        // 1. Hero Opening Choreography (O Ramo se desenha + line-mask headline). Os tempos estão todos no CSS.
         const heroStage = document.getElementById("heroStage");
-        const heroStem = document.getElementById("heroStem");
-
-        if (heroStem && !reducedMotion) {
-          const len = Math.ceil(heroStem.getTotalLength());
-          heroStem.style.strokeDasharray = String(len);
-          heroStem.style.strokeDashoffset = String(len);
-        }
+        // Em conexão lenta a página pode aparecer antes de este script chegar. Nesse caso o texto fica como está
+        // (escondê-lo para animar de novo faria tudo piscar). O símbolo já vem oculto do HTML, então sempre se desenha.
+        const jaApareceu = !!window.__tituloNaTela; // marcado pelo script do <head>
+        window.__scriptChegou = true;
 
         requestAnimationFrame(() => {
+          if (jaApareceu) document.body.classList.add("hero-sem-entrada");
           document.body.classList.add("hero-ready");
           if (heroStage) {
+            heroStage.classList.remove("espera");
             heroStage.classList.add("bloomed");
-            if (heroStem && !reducedMotion) {
-              setTimeout(() => {
-                heroStem.style.strokeDashoffset = "0";
-              }, 460);
-            }
           }
         });
-
-        // Hero subtle acoustic echo pulse on click
-        if (heroStage) {
-          heroStage.addEventListener("click", () => {
-            heroStage.classList.remove("pinging");
-            void heroStage.offsetWidth;
-            heroStage.classList.add("pinging");
-          });
-        }
 
         // 2. Pause ambient animations when offscreen (GPU/battery friendly)
         const caminhoStage = document.getElementById("caminhoStage");
@@ -3871,7 +3997,6 @@
         const empathyPrompt = document.getElementById("empathyPrompt");
         const empathyCountLabel = document.getElementById("empathyCountLabel");
         const empathyQuote = document.getElementById("empathyQuote");
-        const empathyHint = document.getElementById("empathyHint");
         const empathyCta = document.getElementById("empathyCta");
         const waBase = "https://wa.me/5575991510262?text=";
 
@@ -3884,22 +4009,17 @@
           if (count === 0) {
             empathyCountLabel.textContent = "Nenhuma situação marcada";
             empathyQuote.textContent =
-              "Se você já passou por alguma dessas situações, o meu atendimento funciona de outro jeito.";
-            empathyHint.textContent = "";
+              "Se você já passou por alguma delas, logo abaixo eu mostro como atendo.";
             empathyCta.href =
-              waBase + encodeURIComponent("Olá, Dra. Caroline! Gostaria de agendar uma consulta ou exame.");
+              waBase + encodeURIComponent("Olá, Dra. Caroline! Gostaria de agendar uma consulta ou um ultrassom.");
             return;
           }
 
           empathyCountLabel.textContent = count === 1 ? "1 situação marcada" : `${count} situações marcadas`;
           empathyQuote.textContent =
-            "Entendo bem. Podemos começar a nossa conversa já sabendo o que você não quer repetir.";
-          empathyHint.textContent =
-            count === 1
-              ? "Ela vai junto na sua mensagem do WhatsApp."
-              : "Elas vão junto na sua mensagem do WhatsApp.";
+            "Entendo. A nossa conversa já começa por aí.";
           const summary = selected.map((c) => c.dataset.signal).join("; ");
-          const msg = `Olá, Dra. Caroline! Vi seu site e já passei por isso (${summary}). Gostaria de agendar um atendimento.`;
+          const msg = `Olá, Dra. Caroline! Vi o seu site e já passei por isto: ${summary}. Gostaria de agendar um atendimento.`;
           empathyCta.href = waBase + encodeURIComponent(msg);
         }
 
@@ -4020,11 +4140,11 @@
         const sectionIds = ["topo", "sinais", "caminho", "cuidado", "sobre", "onde", "duvidas"];
         const sectionNames = {
           topo: "Início",
-          sinais: "Sinais",
-          caminho: "Como funciona",
-          cuidado: "Ultrassom",
+          sinais: "Situações",
+          caminho: "Atendimento",
+          cuidado: "Consulta e ultrassom",
           sobre: "Sobre",
-          onde: "Onde atende",
+          onde: "Onde atendo",
           duvidas: "Dúvidas",
         };
         const sectionEls = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
@@ -4069,9 +4189,11 @@
           walkStemLen = Math.ceil(walkStem.getTotalLength());
           walkStem.style.strokeDasharray = String(walkStemLen);
           walkStem.style.strokeDashoffset = String(walkStemLen);
+          void getComputedStyle(walkStem).strokeDashoffset; // aplica já, ainda sem transição
         } else if (walkLeaves.length) {
           walkLeaves.forEach((l) => l.classList.add("bloomed"));
         }
+        if (walkStem) walkStem.classList.add("viva");
 
         if (walkingDivider && !reducedMotion) {
           const walkIO = new IntersectionObserver(
