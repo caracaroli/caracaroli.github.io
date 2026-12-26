@@ -246,41 +246,84 @@
       }
 
       /* ======================================================
-         HEADER (NO HEAVY BLUR REPAINT) + READING FILAMENT
+         HEADER — PAPEL TIMBRADO -> CÁPSULA FLUTUANTE
       ====================================================== */
       .site-header {
-        position: sticky;
+        position: fixed;
         top: 0;
+        left: 0;
+        right: 0;
         z-index: 60;
-        background: rgba(251, 248, 244, 0.97);
-        border-bottom: 1px solid var(--linha);
+        padding-inline: clamp(12px, 3vw, 24px);
+        pointer-events: none;
       }
-      .nav {
+      .nav-shell {
+        pointer-events: auto;
+        max-width: var(--max);
+        width: 100%;
+        margin: 10px auto 0;
+        padding: 14px clamp(8px, 3vw, 40px);
         display: flex;
         align-items: center;
         justify-content: space-between;
-        padding-block: 16px;
         gap: 20px;
+        border-radius: 999px;
+        background: rgba(251, 248, 244, 0);
+        border: 1px solid transparent;
+        box-shadow: 0 0 0 rgba(74, 17, 29, 0);
+        transition:
+          max-width 0.48s var(--ease),
+          padding 0.48s var(--ease),
+          margin-top 0.48s var(--ease),
+          background-color 0.35s ease,
+          border-color 0.35s ease,
+          box-shadow 0.45s var(--ease);
+      }
+      .site-header.is-floating .nav-shell {
+        max-width: 670px;
+        margin-top: 14px;
+        padding: 8px 10px 8px 18px;
+        background: var(--creme);
+        border-color: var(--linha);
+        box-shadow: 0 14px 36px -16px rgba(74, 17, 29, 0.28);
       }
       .brand-lockup {
         display: inline-flex;
         align-items: center;
         gap: 13px;
         text-decoration: none;
+        min-width: 0;
       }
       .brand-lockup svg {
         width: 34px;
         height: 36px;
         flex: none;
-        transition: transform 0.5s var(--ease);
+        transition: transform 0.5s var(--ease), width 0.4s var(--ease), height 0.4s var(--ease);
+      }
+      .site-header.is-floating .brand-lockup svg {
+        width: 28px;
+        height: 30px;
       }
       .brand-lockup:hover svg {
-        transform: rotate(-4deg) scale(1.04);
+        transform: rotate(-4deg) scale(1.05);
       }
       .brand-text {
         display: flex;
         flex-direction: column;
         gap: 2px;
+        overflow: hidden;
+        white-space: nowrap;
+        max-width: 240px;
+        opacity: 1;
+        transition:
+          max-width 0.46s var(--ease),
+          opacity 0.26s ease,
+          margin 0.46s var(--ease);
+      }
+      .site-header.is-floating .brand-text {
+        max-width: 0;
+        opacity: 0;
+        margin-left: -13px;
       }
       .brand-name {
         font-family: var(--serif);
@@ -301,7 +344,11 @@
       .nav-links {
         display: flex;
         align-items: center;
-        gap: 32px;
+        gap: 28px;
+        transition: gap 0.4s var(--ease);
+      }
+      .site-header.is-floating .nav-links {
+        gap: 24px;
       }
       .nav-links a {
         font-size: 14px;
@@ -309,20 +356,21 @@
         color: var(--texto-suave);
         text-decoration: none;
         position: relative;
-        padding-block: 4px;
+        padding-block: 6px;
         transition: color 0.2s ease;
       }
       .nav-links a::after {
         content: "";
         position: absolute;
-        left: 0;
-        right: 0;
-        bottom: 0;
-        height: 1.5px;
+        left: 50%;
+        bottom: -2px;
+        width: 5.5px;
+        height: 5.5px;
+        border-radius: 1px 6px 1px 6px;
         background: var(--terracota);
-        transform: scaleX(0);
-        transform-origin: left;
-        transition: transform 0.3s var(--ease);
+        transform: translateX(-50%) rotate(45deg) scale(0);
+        opacity: 0;
+        transition: transform 0.35s var(--ease-spring), opacity 0.2s ease;
       }
       .nav-links a:hover,
       .nav-links a.active {
@@ -330,23 +378,62 @@
       }
       .nav-links a:hover::after,
       .nav-links a.active::after {
-        transform: scaleX(1);
+        transform: translateX(-50%) rotate(45deg) scale(1);
+        opacity: 1;
+      }
+      .mobile-chapter-pill {
+        display: none;
+        align-items: center;
+        gap: 7px;
+        font-size: 12px;
+        font-weight: 500;
+        color: var(--vinho);
+        white-space: nowrap;
+        overflow: hidden;
+        max-width: 0;
+        opacity: 0;
+        transform: translateY(4px);
+        transition:
+          max-width 0.42s var(--ease),
+          opacity 0.28s ease,
+          transform 0.35s var(--ease);
+      }
+      .mobile-chapter-pill i {
+        width: 6px;
+        height: 6px;
+        border-radius: 1px 6px 1px 6px;
+        background: var(--terracota);
+        transform: rotate(45deg);
+        flex: none;
+      }
+      .site-header.is-floating .mobile-chapter-pill {
+        max-width: 170px;
+        opacity: 1;
+        transform: translateY(0);
       }
       .nav-cta {
         padding: 10px 20px;
         font-size: 14px;
+        transition:
+          padding 0.4s var(--ease),
+          transform 0.3s var(--ease),
+          background-color 0.25s ease;
       }
-
-      .read-progress {
-        position: absolute;
-        left: 0;
-        bottom: -1px;
-        height: 2px;
-        width: 100%;
-        background: var(--terracota);
-        transform: scaleX(0);
-        transform-origin: left;
-        pointer-events: none;
+      .site-header.is-floating .nav-cta {
+        padding: 9px 16px;
+        font-size: 13.5px;
+      }
+      .nav-cta .cta-extra {
+        display: inline-block;
+        overflow: hidden;
+        vertical-align: bottom;
+        max-width: 72px;
+        opacity: 1;
+        transition: max-width 0.4s var(--ease), opacity 0.22s ease;
+      }
+      .site-header.is-floating .nav-cta .cta-extra {
+        max-width: 0;
+        opacity: 0;
       }
 
       /* ======================================================
@@ -445,10 +532,10 @@
          HERO — SPACIOUS EDITORIAL OPENING
       ====================================================== */
       .hero {
-        min-height: min(760px, calc(100svh - 72px));
+        min-height: min(820px, 100svh);
         display: flex;
         align-items: center;
-        padding: clamp(56px, 8vw, 96px) 0 clamp(64px, 9vw, 108px);
+        padding: clamp(112px, 13vw, 152px) 0 clamp(64px, 9vw, 108px);
         position: relative;
         overflow: hidden;
       }
@@ -1745,6 +1832,14 @@
         .nav-links {
           display: none;
         }
+        .mobile-chapter-pill {
+          display: inline-flex;
+        }
+        .site-header.is-floating .nav-shell {
+          max-width: 460px;
+          margin-top: 10px;
+          padding: 7px 9px 7px 14px;
+        }
         .hero-main {
           flex-direction: column;
           align-items: flex-start;
@@ -1808,6 +1903,13 @@
       }
 
       @media (max-width: 540px) {
+        .nav-shell {
+          gap: 10px;
+          padding: 12px 4px;
+        }
+        .brand-lockup {
+          gap: 10px;
+        }
         .brand-lockup svg {
           width: 28px;
           height: 30px;
@@ -2048,9 +2150,9 @@
       </defs>
     </svg>
 
-    <!-- HEADER -->
-    <header class="site-header">
-      <div class="wrap nav">
+    <!-- HEADER — PAPEL TIMBRADO -> CÁPSULA FLUTUANTE -->
+    <header class="site-header" id="siteHeader">
+      <div class="nav-shell">
         <a class="brand-lockup" href="#topo" aria-label="Dra. Caroline Silva — Início">
           <svg aria-hidden="true"><use href="#ramo-original" /></svg>
           <span class="brand-text">
@@ -2066,6 +2168,11 @@
           <a href="#duvidas">Dúvidas</a>
         </nav>
 
+        <span class="mobile-chapter-pill" aria-hidden="true">
+          <i></i>
+          <span id="mobileChapterText">Início</span>
+        </span>
+
         <a
           class="btn btn-primary nav-cta"
           data-cta="header"
@@ -2074,10 +2181,9 @@
           rel="noopener"
         >
           <svg width="15" height="15" aria-hidden="true"><use href="#icon-wa" /></svg>
-          <span>Agendar<span class="cta-extra"> consulta</span></span>
+          <span>Agendar<span class="cta-extra">&nbsp;consulta</span></span>
         </a>
       </div>
-      <div class="read-progress" id="readProgress" aria-hidden="true"></div>
     </header>
 
     <!-- LIVING BOTANICAL SCROLL RAIL (DESKTOP) -->
@@ -3323,13 +3429,22 @@
           });
         });
 
-        // 8. Zero-Thrash Scroll Progress & Section Tracking (via IntersectionObserver)
-        const readProgress = document.getElementById("readProgress");
+        // 8. Floating Header Capsule, Scroll Progress & Section Tracking (via IntersectionObserver)
+        const siteHeader = document.getElementById("siteHeader");
+        const mobileChapterText = document.getElementById("mobileChapterText");
         const railFill = document.getElementById("railFill");
         const botanicalRail = document.getElementById("botanicalRail");
         const railNodes = Array.from(document.querySelectorAll(".rail-node"));
         const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
         const sectionIds = ["topo", "sinais", "caminho", "cuidado", "sobre", "duvidas"];
+        const sectionNames = {
+          topo: "Início",
+          sinais: "Sinais",
+          caminho: "Como funciona",
+          cuidado: "Ultrassom",
+          sobre: "Sobre",
+          duvidas: "Dúvidas",
+        };
         const sectionEls = sectionIds.map((id) => document.getElementById(id)).filter(Boolean);
 
         const sectionIO = new IntersectionObserver(
@@ -3346,6 +3461,9 @@
               navLinks.forEach((link) => {
                 link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
               });
+              if (mobileChapterText && sectionNames[id]) {
+                mobileChapterText.textContent = sectionNames[id];
+              }
               if (botanicalRail) {
                 botanicalRail.classList.toggle("on-vinho", id === "cuidado");
               }
@@ -3398,13 +3516,18 @@
         window.addEventListener("load", updateMetrics, { passive: true });
 
         let ticking = false;
+        let lastFloating = false;
         function onScroll() {
           if (ticking) return;
           ticking = true;
           requestAnimationFrame(() => {
             const y = window.scrollY;
+            const floating = y > 56;
+            if (siteHeader && floating !== lastFloating) {
+              lastFloating = floating;
+              siteHeader.classList.toggle("is-floating", floating);
+            }
             const p = Math.min(Math.max(y / maxScroll, 0), 1);
-            if (readProgress) readProgress.style.transform = `scaleX(${p})`;
             if (railFill) railFill.style.transform = `scaleY(${p})`;
 
             // Walking botanical branch across #sinais (only runs when section is near/in viewport)
