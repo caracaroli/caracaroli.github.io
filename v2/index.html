@@ -452,98 +452,6 @@
       }
 
       /* ======================================================
-         BOTANICAL SCROLL RAIL (DESKTOP RIGHT MARGIN)
-      ====================================================== */
-      .botanical-rail {
-        position: fixed;
-        right: clamp(14px, 2vw, 28px);
-        top: 50%;
-        transform: translateY(-50%);
-        z-index: 40;
-        display: flex;
-        flex-direction: column;
-        align-items: center;
-      }
-      .rail-track {
-        position: absolute;
-        top: 10px;
-        bottom: 10px;
-        width: 1px;
-        background: var(--linha);
-      }
-      .rail-fill {
-        position: absolute;
-        inset: 0;
-        background: var(--terracota);
-        transform: scaleY(0);
-        transform-origin: top;
-      }
-      .rail-node {
-        position: relative;
-        z-index: 1;
-        width: 24px;
-        height: 36px;
-        display: grid;
-        place-items: center;
-        text-decoration: none;
-      }
-      .rail-dot {
-        width: 7px;
-        height: 7px;
-        border-radius: 999px;
-        border: 1.2px solid var(--linha);
-        background: var(--creme);
-        transition:
-          transform 0.35s var(--ease-spring),
-          background-color 0.25s ease,
-          border-color 0.25s ease;
-      }
-      .rail-node.passed .rail-dot {
-        border-color: var(--terracota);
-        background: var(--blush);
-      }
-      .rail-node.active .rail-dot {
-        border-color: var(--terracota);
-        background: var(--terracota);
-        transform: scale(1.45) rotate(45deg);
-        border-radius: 1px 7px 1px 7px;
-      }
-      .rail-label {
-        position: absolute;
-        right: 28px;
-        white-space: nowrap;
-        font-size: 10px;
-        font-weight: 600;
-        letter-spacing: 0.14em;
-        text-transform: uppercase;
-        color: var(--cobre);
-        background: var(--creme);
-        border: 1px solid var(--linha);
-        padding: 4px 10px;
-        border-radius: 999px;
-        opacity: 0;
-        transform: translateX(6px);
-        pointer-events: none;
-        transition: opacity 0.2s ease, transform 0.25s var(--ease);
-      }
-      .rail-node:hover .rail-label,
-      .rail-node:focus-visible .rail-label {
-        opacity: 1;
-        transform: translateX(0);
-      }
-      .botanical-rail.on-vinho .rail-track {
-        background: rgba(217, 168, 146, 0.28);
-      }
-      .botanical-rail.on-vinho .rail-dot {
-        background: var(--vinho);
-        border-color: rgba(217, 168, 146, 0.55);
-      }
-      .botanical-rail.on-vinho .rail-node.active .rail-dot {
-        background: var(--rose);
-        border-color: var(--rose);
-      }
-
-      /* ======================================================
          HERO — SPACIOUS EDITORIAL OPENING
       ====================================================== */
       .hero {
@@ -1969,9 +1877,6 @@
          RESPONSIVE
       ====================================================== */
       @media (max-width: 1120px) {
-        .botanical-rail {
-          display: none;
-        }
         .hero-stage {
           width: 330px;
           height: 330px;
@@ -2318,6 +2223,18 @@
       .walking-divider {
         background: transparent;
         margin-top: calc(-1 * clamp(54px, 5.4vw, 84px));
+      }
+      .walking-divider--closing {
+        background: var(--papel);
+        margin-top: 0;
+        margin-bottom: -1px;
+      }
+      #duvidas {
+        border-bottom: none;
+        padding-bottom: clamp(44px, 5vw, 72px);
+      }
+      .final-cta {
+        padding-top: clamp(56px, 7vw, 92px);
       }
 
       /* Largura do conteúdo: 1210px (era 1072px: os 1200px do original menos as margens laterais de 64px) */
@@ -2920,41 +2837,6 @@
         </a>
       </div>
     </header>
-
-    <!-- LIVING BOTANICAL SCROLL RAIL (DESKTOP) -->
-    <nav class="botanical-rail" id="botanicalRail" aria-label="Progresso na página">
-      <div class="rail-track" aria-hidden="true">
-        <div class="rail-fill" id="railFill"></div>
-      </div>
-      <a class="rail-node active" href="#topo" data-section="topo" aria-label="Início">
-        <span class="rail-dot"></span>
-        <span class="rail-label">Início</span>
-      </a>
-      <a class="rail-node" href="#sinais" data-section="sinais" aria-label="Situações">
-        <span class="rail-dot"></span>
-        <span class="rail-label">Situações</span>
-      </a>
-      <a class="rail-node" href="#caminho" data-section="caminho" aria-label="Atendimento">
-        <span class="rail-dot"></span>
-        <span class="rail-label">Atendimento</span>
-      </a>
-      <a class="rail-node" href="#cuidado" data-section="cuidado" aria-label="Consulta e ultrassom">
-        <span class="rail-dot"></span>
-        <span class="rail-label">Consulta e ultrassom</span>
-      </a>
-      <a class="rail-node" href="#sobre" data-section="sobre" aria-label="Sobre">
-        <span class="rail-dot"></span>
-        <span class="rail-label">Sobre</span>
-      </a>
-      <a class="rail-node" href="#onde" data-section="onde" aria-label="Onde atendo">
-        <span class="rail-dot"></span>
-        <span class="rail-label">Onde atendo</span>
-      </a>
-      <a class="rail-node" href="#duvidas" data-section="duvidas" aria-label="Dúvidas">
-        <span class="rail-dot"></span>
-        <span class="rail-label">Dúvidas</span>
-      </a>
-    </nav>
 
     <main id="topo">
       <!-- HERO — SPACIOUS EDITORIAL OPENING -->
@@ -3846,6 +3728,72 @@
         </div>
       </section>
 
+      <!-- ORGANIC SEAM DIVIDER (BACKWARDS RIGHT -> LEFT): PAPEL ABOVE -> VINHO BELOW -->
+      <div class="walking-divider walking-divider--closing" id="walkingDividerClosing" aria-hidden="true">
+        <svg
+          class="walking-branch-svg"
+          id="walkingBranchClosing"
+          viewBox="0 0 1200 64"
+          preserveAspectRatio="xMidYMid slice"
+        >
+          <g transform="translate(1200 0) scale(-1 1)">
+            <!-- Vinho (#6A1B2B) fill starting exactly along the undulating botanical seam -->
+            <path
+              d="M -20 34 L -10 34 C 110 24, 210 40, 340 31 C 470 22, 580 40, 710 30 C 840 20, 960 38, 1085 29 C 1135 25, 1175 28, 1210 30 L 1220 30 L 1220 80 L -20 80 Z"
+              fill="#6A1B2B"
+            />
+            <!-- Delicate resting horizon hairline along the seam -->
+            <path
+              d="M -10 34 C 110 24, 210 40, 340 31 C 470 22, 580 40, 710 30 C 840 20, 960 38, 1085 29 C 1135 25, 1175 28, 1210 30"
+              fill="none"
+              stroke="#DCCFC4"
+              stroke-width="0.95"
+              opacity="0.55"
+            />
+            <!-- Living walking stem tracing right -> left along the exact seam -->
+            <path
+              class="walk-stem"
+              id="walkStemClosing"
+              d="M -10 34 C 110 24, 210 40, 340 31 C 470 22, 580 40, 710 30 C 840 20, 960 38, 1085 29 C 1135 25, 1175 28, 1210 30"
+              fill="none"
+              stroke="#B5694B"
+              stroke-width="1.6"
+              stroke-linecap="round"
+            />
+            <!-- 9 alternating leaves sprouting right -> left: terracota into Papel above, rosé into Vinho below -->
+            <g transform="translate(107.43 30.81) rotate(0.9)">
+              <path class="walk-leaf" data-at="0.10" d="M0 0 C5.2 -0.3 11.4 -5.8 12.4 -11.4 C6.8 -11.3 0.6 -5.8 0 0Z" fill="#B5694B" />
+            </g>
+            <g transform="translate(243.81 33.85) rotate(0.3)">
+              <path class="walk-leaf walk-leaf-down" data-at="0.21" d="M0 0 C0.3 5.5 6.4 11.4 12.2 11.8 C11.6 6.0 5.5 0.5 0 0Z" fill="#D9A892" />
+            </g>
+            <g transform="translate(401.03 28.53) rotate(-0.8)">
+              <path class="walk-leaf" data-at="0.34" d="M0 0 C5.2 -0.3 11.4 -5.8 12.4 -11.4 C6.8 -11.3 0.6 -5.8 0 0Z" fill="#B5694B" />
+            </g>
+            <g transform="translate(546.61 31.62) rotate(1.9)">
+              <path class="walk-leaf walk-leaf-down" data-at="0.46" d="M0 0 C0.3 5.5 6.4 11.4 12.2 11.8 C11.6 6.0 5.5 0.5 0 0Z" fill="#D9A892" />
+            </g>
+            <g transform="translate(679.16 31.89) rotate(-2.6)">
+              <path class="walk-leaf" data-at="0.57" d="M0 0 C5.2 -0.3 11.4 -5.8 12.4 -11.4 C6.8 -11.3 0.6 -5.8 0 0Z" fill="#B5694B" />
+            </g>
+            <g transform="translate(824.70 27.07) rotate(0.8)">
+              <path class="walk-leaf walk-leaf-down" data-at="0.69" d="M0 0 C0.3 5.5 6.4 11.4 12.2 11.8 C11.6 6.0 5.5 0.5 0 0Z" fill="#D9A892" />
+            </g>
+            <g transform="translate(966.04 31.15) rotate(1.2)">
+              <path class="walk-leaf" data-at="0.81" d="M0 0 C5.2 -0.3 11.4 -5.8 12.4 -11.4 C6.8 -11.3 0.6 -5.8 0 0Z" fill="#B5694B" />
+            </g>
+            <g transform="translate(1111.06 27.47) rotate(-2.1)">
+              <path class="walk-leaf walk-leaf-down" data-at="0.91" d="M0 0 C0.3 5.5 6.4 11.4 12.2 11.8 C11.6 6.0 5.5 0.5 0 0Z" fill="#D9A892" />
+            </g>
+            <g transform="translate(1179.31 28.26) rotate(2.9)">
+              <path class="walk-leaf" data-at="0.97" d="M0 0 C5.2 -0.3 11.4 -5.8 12.4 -11.4 C6.8 -11.3 0.6 -5.8 0 0Z" fill="#B5694B" />
+            </g>
+            <!-- Growing bud traveling backwards (right -> left) at the walking tip -->
+            <circle class="walk-tip" id="walkTipClosing" cx="-10" cy="34" r="3.2" fill="#D9A892" opacity="0" />
+          </g>
+        </svg>
+      </div>
+
       <!-- CTA FINAL -->
       <section class="on-dark final-cta defer-section" aria-labelledby="titulo-final">
         <svg class="closing-waves" viewBox="-120 -120 160 240" aria-hidden="true">
@@ -4128,12 +4076,9 @@
           });
         });
 
-        // 8. Floating Header Capsule, Scroll Progress & Section Tracking (via IntersectionObserver)
+        // 8. Floating Header Capsule & Section Tracking (via IntersectionObserver)
         const siteHeader = document.getElementById("siteHeader");
         const mobileChapterText = document.getElementById("mobileChapterText");
-        const railFill = document.getElementById("railFill");
-        const botanicalRail = document.getElementById("botanicalRail");
-        const railNodes = Array.from(document.querySelectorAll(".rail-node"));
         const navLinks = Array.from(document.querySelectorAll(".nav-links a"));
         const sectionIds = ["topo", "sinais", "caminho", "cuidado", "sobre", "onde", "duvidas"];
         const sectionNames = {
@@ -4152,20 +4097,12 @@
             entries.forEach((entry) => {
               if (!entry.isIntersecting) return;
               const id = entry.target.id;
-              const idx = sectionIds.indexOf(id);
-              if (idx < 0) return;
-              railNodes.forEach((node, i) => {
-                node.classList.toggle("active", i === idx);
-                node.classList.toggle("passed", i < idx);
-              });
+              if (!sectionIds.includes(id)) return;
               navLinks.forEach((link) => {
                 link.classList.toggle("active", link.getAttribute("href") === `#${id}`);
               });
               if (mobileChapterText && sectionNames[id]) {
                 mobileChapterText.textContent = sectionNames[id];
-              }
-              if (botanicalRail) {
-                botanicalRail.classList.toggle("on-vinho", id === "cuidado");
               }
             });
           },
@@ -4173,49 +4110,73 @@
         );
         sectionEls.forEach((el) => sectionIO.observe(el));
 
-        // Cached document scroll height + walking branch divider metrics (zero layout reads inside scroll!)
-        const walkingDivider = document.getElementById("walkingDivider");
-        const walkStem = document.getElementById("walkStem");
-        const walkTip = document.getElementById("walkTip");
-        const walkLeaves = Array.from(document.querySelectorAll(".walk-leaf"));
-        let walkStemLen = 0;
-        let sinaisStart = 0;
-        let sinaisSpan = 1;
-        let sinaisInView = false;
+        // Cached document scroll height + walking branch dividers (top left->right & closing right->left)
+        const walkers = Array.from(document.querySelectorAll(".walking-divider"))
+          .map((divider) => {
+            const stem = divider.querySelector(".walk-stem");
+            const tip = divider.querySelector(".walk-tip");
+            const leaves = Array.from(divider.querySelectorAll(".walk-leaf"));
+            let len = 0;
 
-        if (walkStem && !reducedMotion) {
-          walkStemLen = Math.ceil(walkStem.getTotalLength());
-          walkStem.style.strokeDasharray = String(walkStemLen);
-          walkStem.style.strokeDashoffset = String(walkStemLen);
-          void getComputedStyle(walkStem).strokeDashoffset; // aplica já, ainda sem transição
-        } else if (walkLeaves.length) {
-          walkLeaves.forEach((l) => l.classList.add("bloomed"));
-        }
-        if (walkStem) walkStem.classList.add("viva");
+            if (stem && !reducedMotion) {
+              len = Math.ceil(stem.getTotalLength());
+              stem.style.strokeDasharray = String(len);
+              stem.style.strokeDashoffset = String(len);
+              void getComputedStyle(stem).strokeDashoffset; // aplica já, ainda sem transição
+            } else if (leaves.length) {
+              leaves.forEach((l) => l.classList.add("bloomed"));
+            }
+            if (stem) stem.classList.add("viva");
 
-        if (walkingDivider && !reducedMotion) {
+            return {
+              divider,
+              stem,
+              tip,
+              leaves,
+              len,
+              start: 0,
+              span: 1,
+              inView: false,
+            };
+          })
+          .filter((w) => w.stem);
+
+        if (walkers.length && !reducedMotion) {
           const walkIO = new IntersectionObserver(
             (entries) => {
-              sinaisInView = entries[0].isIntersecting;
-              if (sinaisInView) onScroll();
+              let anyVisible = false;
+              entries.forEach((entry) => {
+                const w = walkers.find((item) => item.divider === entry.target);
+                if (w) {
+                  w.inView = entry.isIntersecting;
+                  if (w.inView) anyVisible = true;
+                }
+              });
+              if (anyVisible) onScroll();
             },
             { rootMargin: "160px 0px 160px 0px", threshold: 0 }
           );
-          walkIO.observe(walkingDivider);
+          walkers.forEach((w) => walkIO.observe(w.divider));
         }
 
         let maxScroll = 1;
         function updateMetrics() {
-          maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-          if (walkingDivider) {
-            const top = walkingDivider.offsetTop;
-            sinaisStart = Math.max(top - window.innerHeight * 0.92, 0);
-            sinaisSpan = Math.max(window.innerHeight * 0.72, 1);
-          }
+          const vh = window.innerHeight;
+          maxScroll = Math.max(document.documentElement.scrollHeight - vh, 1);
+          walkers.forEach((w) => {
+            const top = w.divider.offsetTop;
+            const end = Math.min(top - vh * 0.2, maxScroll - 24);
+            w.start = Math.max(Math.min(top - vh * 0.92, end - 180), 0);
+            w.span = Math.max(end - w.start, 1);
+          });
         }
         updateMetrics();
         window.addEventListener("resize", updateMetrics, { passive: true });
         window.addEventListener("load", updateMetrics, { passive: true });
+        if (typeof ResizeObserver === "function") {
+          const ro = new ResizeObserver(updateMetrics);
+          ro.observe(document.body);
+        }
 
         let ticking = false;
         let lastFloating = false;
@@ -4229,28 +4190,29 @@
               lastFloating = floating;
               siteHeader.classList.toggle("is-floating", floating);
             }
-            const p = Math.min(Math.max(y / maxScroll, 0), 1);
-            if (railFill) railFill.style.transform = `scaleY(${p})`;
 
-            // Walking botanical branch across #sinais (only runs when section is near/in viewport)
-            if (walkStem && walkStemLen > 0 && !reducedMotion && sinaisInView) {
-              const bp = Math.min(Math.max((y - sinaisStart) / sinaisSpan, 0), 1);
-              walkStem.style.strokeDashoffset = String(walkStemLen * (1 - bp));
+            // Walking botanical branches (only run when near/in viewport)
+            if (!reducedMotion) {
+              walkers.forEach((w) => {
+                if (w.len <= 0 || !w.inView) return;
+                const bp = Math.min(Math.max((y - w.start) / w.span, 0), 1);
+                w.stem.style.strokeDashoffset = String(w.len * (1 - bp));
 
-              if (walkTip) {
-                if (bp > 0.01 && bp < 0.995) {
-                  const pt = walkStem.getPointAtLength(walkStemLen * bp);
-                  walkTip.setAttribute("cx", pt.x.toFixed(1));
-                  walkTip.setAttribute("cy", pt.y.toFixed(1));
-                  walkTip.setAttribute("opacity", "1");
-                } else {
-                  walkTip.setAttribute("opacity", "0");
+                if (w.tip) {
+                  if (bp > 0.01 && bp < 0.995) {
+                    const pt = w.stem.getPointAtLength(w.len * bp);
+                    w.tip.setAttribute("cx", pt.x.toFixed(1));
+                    w.tip.setAttribute("cy", pt.y.toFixed(1));
+                    w.tip.setAttribute("opacity", "1");
+                  } else {
+                    w.tip.setAttribute("opacity", "0");
+                  }
                 }
-              }
 
-              walkLeaves.forEach((leaf) => {
-                const threshold = Number(leaf.dataset.at || 0);
-                leaf.classList.toggle("bloomed", bp >= threshold);
+                w.leaves.forEach((leaf) => {
+                  const threshold = Number(leaf.dataset.at || 0);
+                  leaf.classList.toggle("bloomed", bp >= threshold);
+                });
               });
             }
 
